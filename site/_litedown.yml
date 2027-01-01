@@ -8,13 +8,14 @@ site:
   # page (demo.Rmd) runs the package on a Linux guest instead: see tools/demo.
   exclude: ["code.Rmd", "playground"]
   # Without this the nav titles are derived from file names ("Dbi Compliance").
+  # Keep these short: a longer row pushes the icons onto a second line.
   nav:
     demo: Playground
     manual: Reference
     articles: Articles
     pane: The pane
-    dbi-compliance: DBI conformance
-    feasibility-notes: Native binding
+    dbi-compliance: Conformance
+    feasibility-notes: Binding
 
 output:
   html:

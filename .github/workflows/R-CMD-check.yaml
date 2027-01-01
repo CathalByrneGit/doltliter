@@ -74,7 +74,15 @@ jobs:
           curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors \
             -o doltlite-install.sh \
             https://github.com/dolthub/doltlite/releases/latest/download/install.sh
-          sudo bash doltlite-install.sh
+          # install.sh asks api.github.com for the latest version, without a
+          # token, and shared runners are often over that limit (HTTP 403).
+          # The release download redirect names the version with no API call.
+          version=$(curl -fsS --retry 5 --retry-delay 3 --retry-all-errors \
+            -o /dev/null -w '%{redirect_url}' \
+            https://github.com/dolthub/doltlite/releases/latest/download/install.sh \
+            | sed -n 's#.*/releases/download/\([^/]*\)/.*#\1#p')
+          test -n "$version"
+          sudo DOLTLITE_VERSION="$version" bash doltlite-install.sh
           rm -f doltlite-install.sh
           doltlite :memory: "SELECT dolt_version();"
         shell: bash
@@ -198,7 +206,15 @@ jobs:
           curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors \
             -o doltlite-install.sh \
             https://github.com/dolthub/doltlite/releases/latest/download/install.sh
-          sudo bash doltlite-install.sh
+          # install.sh asks api.github.com for the latest version, without a
+          # token, and shared runners are often over that limit (HTTP 403).
+          # The release download redirect names the version with no API call.
+          version=$(curl -fsS --retry 5 --retry-delay 3 --retry-all-errors \
+            -o /dev/null -w '%{redirect_url}' \
+            https://github.com/dolthub/doltlite/releases/latest/download/install.sh \
+            | sed -n 's#.*/releases/download/\([^/]*\)/.*#\1#p')
+          test -n "$version"
+          sudo DOLTLITE_VERSION="$version" bash doltlite-install.sh
           rm -f doltlite-install.sh
         shell: bash
 

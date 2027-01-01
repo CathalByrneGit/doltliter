@@ -9,7 +9,7 @@ site:
   exclude: ["code.Rmd", "playground"]
   # Without this the nav titles are derived from file names ("Dbi Compliance").
   nav:
-    demo: Try it
+    demo: Playground
     manual: Reference
     articles: Articles
     pane: The pane

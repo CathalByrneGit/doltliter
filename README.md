@@ -7,7 +7,7 @@
 
 📖 **Documentation: <https://cathalbyrnegit.github.io/doltliter/>**
 
-▶️ **[Try it in your browser](https://cathalbyrnegit.github.io/doltliter/demo.html)**, with nothing to install.
+▶️ **[Playground](https://cathalbyrnegit.github.io/doltliter/demo.html)**: try it in your browser, with nothing to install.
 
 A [DBI](https://dbi.r-dbi.org) backend for
 [DoltLite](https://github.com/dolthub/doltlite) — a fork of SQLite whose

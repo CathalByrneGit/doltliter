@@ -1,5 +1,5 @@
 ---
-title: "Try it in your browser"
+title: "Playground"
 ---
 
 Run doltliter here, without installing R or anything else. This page starts a small Linux machine inside the browser tab, with R and doltliter on it. Your code and data stay on your device: the page has no server to send them to.

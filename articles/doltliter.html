@@ -59,7 +59,7 @@ branch, modify, diff, merge, and resolve a conflict.</p>
 con &lt;- DBI::dbConnect(Doltlite(), path)
 con
 #&gt;&lt;DoltliteConnection&gt;
-#&gt;  Database: /tmp/RtmpOlFFzx/file1a1552e7393a.db
+#&gt;  Database: /tmp/Rtmp8xMQur/file1a6835b4ab2d.db
 #&gt;  Branch:   main
 </code></pre>
 <p>One caveat worth stating up front: pass a real path, not <code>&quot;&quot;</code>. SQLite’s
@@ -169,7 +169,7 @@ dolt_status(con)
 </tr>
 <tr>
 <td>doltlite</td>
-<td>Initialize data repository (49a3581b9129071334590ff9fb1ecec2)</td>
+<td>Initialize data repository (a29499293dc19855e04fa6b754adf7a0)</td>
 </tr>
 </tbody>
 </table>
@@ -270,7 +270,7 @@ dolt_diff(con, &quot;users&quot;)[, c(&quot;commit_hash&quot;, &quot;table_name&
 <td align="right">1</td>
 </tr>
 <tr>
-<td>935128840bf4d3d5e3045296788d710143acc4ed</td>
+<td>ead5c3f9bc99201da41c3fd04a3945398a250761</td>
 <td>users</td>
 <td align="right">1</td>
 </tr>
@@ -284,7 +284,7 @@ dolt_diff(con, &quot;users&quot;)[, c(&quot;commit_hash&quot;, &quot;table_name&
 <h2 id="sec:merging"><span class="section-number main-number">6</span> Merging</h2>
 <p>A clean merge just works:</p>
 <pre><code class="language-r">dolt_merge(con, &quot;experiment&quot;)
-#&gt;[1] &quot;11ec4f3b8b1b4cc32007e411cdfe119ed3c5256b&quot;
+#&gt;[1] &quot;334224f869010c87bc68cbb1fdbad72af84891b1&quot;
 DBI::dbGetQuery(con, &quot;SELECT id, name, active FROM users ORDER BY id&quot;)
 </code></pre>
 <table>
@@ -415,7 +415,7 @@ durable at that point, so a <code>dbRollback()</code> here would not undo it.</p
 </tr>
 <tr>
 <td>doltlite</td>
-<td>Initialize data repository (49a3581b9129071334590ff9fb1ecec2)</td>
+<td>Initialize data repository (a29499293dc19855e04fa6b754adf7a0)</td>
 </tr>
 </tbody>
 </table>
@@ -573,7 +573,7 @@ DBI::dbReadTable(clone, &quot;users&quot;)
 <tbody>
 <tr>
 <td>origin</td>
-<td>file:///tmp/RtmpOlFFzx/file1a155a996a57.db</td>
+<td>file:///tmp/Rtmp8xMQur/file1a681efff567.db</td>
 </tr>
 </tbody>
 </table>

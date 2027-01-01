@@ -128,7 +128,7 @@ set.</p>
 <p>When the two sides touch different rows, the merge just happens and returns
 the new commit hash:</p>
 <pre><code class="language-r">dolt_merge(con, &quot;review&quot;)
-#&gt;[1] &quot;94a0d550a143ec83d56264b16c94af797f0afa6e&quot;
+#&gt;[1] &quot;88d69205da137b4659f0e2413ca20e9e45b7d414&quot;
 DBI::dbGetQuery(con, &quot;SELECT name, active FROM sites ORDER BY id&quot;)
 </code></pre>
 <table>
@@ -278,7 +278,7 @@ dolt_tags(con)[, 1:2]
 <tbody>
 <tr>
 <td>v1.0</td>
-<td>610b0f3964277a00ed4b083fd313381ea660b7d2</td>
+<td>f8d1a1e701c72a7313a83dc16eb2974b03d0a3d2</td>
 </tr>
 </tbody>
 </table>
@@ -302,11 +302,11 @@ It does not rewrite history — it writes a <em>new</em> commit applying the inv
 oops &lt;- dolt_commit(con, &quot;Add Blackrock&quot;)
 
 dolt_revert(con, oops)
-#&gt;[1] &quot;ee2cc95416174589169eebeae47c100d50be0dc0&quot;
+#&gt;[1] &quot;71eac51991a8a63fe443d9f66c43f5e34c01f8ca&quot;
 DBI::dbGetQuery(con, &quot;SELECT count(*) AS n FROM sites&quot;)$n
 #&gt;[1] 4
 dolt_log(con)$message[1:2]
-#&gt;[1] &quot;Revert \&quot;Add Blackrock\&quot;\n\nThis reverts commit 7cb7cbe5f3e7371bf27de0597c12aff31617f908.&quot;
+#&gt;[1] &quot;Revert \&quot;Add Blackrock\&quot;\n\nThis reverts commit feca10b611755c154cbf8680ae35ee27955460cf.&quot;
 #&gt;[2] &quot;Add Blackrock&quot;                                                                            
 </code></pre>
 <p><code>dolt_cherry_pick()</code> applies a single commit from elsewhere onto the current

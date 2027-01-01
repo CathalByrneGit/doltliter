@@ -108,11 +108,11 @@ test_that("server lists changed tables and clears after commit", {
   DBI::dbExecute(con, "UPDATE users SET active = 1 WHERE id = 2")
 
   shiny::testServer(ns$doltlite_pane_server(con), {
-    expect_identical(nrow(status()), 1L)
+    expect_identical(nrow(changes()), 1L)
 
     session$setInputs(msg = "activate bob", commit = 1)
-    expect_identical(output$commit_msg, "committed")
-    expect_identical(nrow(status()), 0L)
+    expect_match(output$commit_msg, "^Committed 1 table\\(s\\) as [0-9a-f]{8}")
+    expect_identical(nrow(changes()), 0L)
   })
 
   expect_identical(dolt_log(con)$message[[1]], "activate bob")
@@ -149,27 +149,100 @@ test_that("server requires a commit message", {
   shiny::testServer(ns$doltlite_pane_server(con), {
     session$setInputs(msg = "   ", commit = 1)
     expect_match(output$commit_msg, "commit message")
-    expect_identical(nrow(status()), 1L)
+    expect_identical(nrow(changes()), 1L)
   })
 })
 
 # The DT table builders are pure, so they are tested directly rather than
 # through the reactives.
 
-test_that("diff table drops commit columns and leads with diff_type", {
-  skip_if_not_installed("DT")
+test_that("a modified row lists only the values that changed", {
   con <- local_dolt()
   seed_users(con)
   DBI::dbExecute(con, "UPDATE users SET active = 1 WHERE id = 2")
 
-  d <- dolt_table_diff(con, "users", from = "HEAD", to = "WORKING")
-  expect_true(any(grepl("^(to|from)_commit", names(d))))  # present in the raw diff
+  view <- ns$doltlite_pane_diff(con, "users", "modified")
+  expect_identical(view$cells, data.frame(
+    row = "id 2", column = "active", change = "modified",
+    before = "0", after = "1"))
+  expect_identical(view$notes, character())
+})
 
-  tbl <- ns$doltlite_pane_diff_table(d)
-  cols <- names(tbl$x$data)
-  expect_identical(cols[[1]], "diff_type")
-  expect_false(any(grepl("^(to|from)_commit", cols)))
-  expect_true(all(c("to_active", "from_active") %in% cols))
+test_that("a new table shows its rows rather than an engine error", {
+  con <- local_dolt()
+  seed_users(con)
+  DBI::dbExecute(con, "CREATE TABLE gear (id INTEGER PRIMARY KEY, kind TEXT)")
+
+  empty <- ns$doltlite_pane_diff(con, "gear", "new table")
+  expect_match(empty$notes, "no rows yet. Columns: id, kind")
+
+  DBI::dbExecute(con, "INSERT INTO gear VALUES (1, 'net')")
+  view <- ns$doltlite_pane_diff(con, "gear", "new table")
+  expect_identical(view$cells$row, "id 1")
+  expect_identical(view$cells$after, "net")
+  expect_identical(view$cells$change, "added")
+})
+
+test_that("a renamed table is compared with its old self", {
+  con <- local_dolt()
+  seed_users(con)
+  DBI::dbExecute(con, "ALTER TABLE users RENAME TO people")
+  DBI::dbExecute(con, "UPDATE people SET nm = 'eve' WHERE id = 1")
+  ch <- ns$doltlite_pane_changes(con)
+  renamed <- grepl("renamed", ch$status)
+  expect_identical(ch$table_name[renamed], "users -> people")
+
+  view <- ns$doltlite_pane_diff(con, "users -> people", ch$status[renamed])
+  expect_match(view$notes[[1]], "Renamed from 'users' to 'people'")
+  expect_identical(view$cells$before, "ada")
+  expect_identical(view$cells$after, "eve")
+})
+
+test_that("added columns and deleted tables are described", {
+  con <- local_dolt()
+  seed_users(con)
+  DBI::dbExecute(con, "ALTER TABLE users ADD COLUMN age INTEGER")
+  expect_match(ns$doltlite_pane_diff(con, "users", "modified")$notes,
+               "Columns added: age")
+
+  dolt_add(con)
+  dolt_commit(con, "age added")
+  DBI::dbExecute(con, "ALTER TABLE users DROP COLUMN nm")
+  expect_match(ns$doltlite_pane_diff(con, "users", "modified")$notes,
+               "Columns removed: nm", all = FALSE)
+
+  dolt_add(con)
+  dolt_commit(con, "age")
+  DBI::dbExecute(con, "DROP TABLE users")
+  view <- ns$doltlite_pane_diff(con, "users", "deleted")
+  expect_match(view$notes[[1]], "Table deleted")
+  expect_true(all(view$cells$change == "removed"))
+  expect_true(all(c("id 1", "id 2") %in% view$cells$row))
+})
+
+test_that("a keyless table labels rows by position", {
+  con <- local_dolt()
+  DBI::dbExecute(con, "CREATE TABLE k (a TEXT, b INTEGER)")
+  DBI::dbExecute(con, "INSERT INTO k VALUES ('x', 1)")
+  dolt_add(con)
+  dolt_commit(con, "k")
+  DBI::dbExecute(con, "UPDATE k SET b = 9")
+
+  view <- ns$doltlite_pane_diff(con, "k", "modified")
+  expect_identical(view$cells$row, "row 1")
+  expect_identical(view$cells$column, "b")
+})
+
+test_that("staged and unstaged work on one table is one entry", {
+  con <- local_dolt()
+  seed_users(con)
+  DBI::dbExecute(con, "UPDATE users SET active = 0 WHERE id = 1")
+  dolt_add(con)
+  DBI::dbExecute(con, "UPDATE users SET active = 1 WHERE id = 2")
+
+  ch <- ns$doltlite_pane_changes(con)
+  expect_identical(ch$table_name, "users")
+  expect_match(ch$status, "partly staged")
 })
 
 test_that("table builders handle the empty cases", {
@@ -314,9 +387,9 @@ test_that("conflict detail returns rows for one table", {
 
   tbl <- ns$doltlite_pane_conflicts_table(detail)
   expect_s3_class(tbl, "datatables")
-  # Internal join keys are not worth the width.
-  expect_false(any(c("from_root_ish", "dolt_conflict_id") %in%
-                     names(tbl$x$data)))
+  # Internal join keys never reach the screen.
+  expect_identical(names(tbl$x$data),
+                   c("row", "column", "base", "ours", "theirs"))
 
   ns$doltlite_pane_abort_merge(con)
   expect_null(ns$doltlite_pane_conflict_detail(con))
@@ -424,4 +497,90 @@ test_that("branches table marks the connection's current branch", {
   marked <- grep("\\*$", tbl$x$data$branch, value = TRUE)
   expect_length(marked, 1L)
   expect_match(marked, "^feature")
+})
+
+test_that("conflicts list disputed values under the branch names", {
+  con <- local_dolt()
+  diverge(con, conflict = TRUE)
+  ns$doltlite_pane_do_merge(con, "feature")
+
+  cells <- ns$doltlite_pane_conflict_cells(
+    ns$doltlite_pane_conflict_detail(con, "t"), "id", "main", "feature")
+  expect_identical(names(cells),
+                   c("row", "column", "base", "main", "feature"))
+  expect_identical(unname(unlist(cells)),
+                   c("id 1", "v", "base", "main-side", "feature-side"))
+  ns$doltlite_pane_abort_merge(con)
+})
+
+test_that("a delete that conflicts with an edit says which side deleted", {
+  con <- local_dolt()
+  DBI::dbExecute(con, "CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)")
+  DBI::dbExecute(con, "INSERT INTO t VALUES (1, 'base')")
+  dolt_add(con)
+  dolt_commit(con, "base")
+  dolt_checkout(con, "feature", create = TRUE)
+  DBI::dbExecute(con, "DELETE FROM t")
+  dolt_add(con)
+  dolt_commit(con, "delete")
+  dolt_checkout(con, "main")
+  DBI::dbExecute(con, "UPDATE t SET v = 'mine'")
+  dolt_add(con)
+  dolt_commit(con, "edit")
+  ns$doltlite_pane_do_merge(con, "feature")
+
+  cells <- ns$doltlite_pane_conflict_cells(
+    ns$doltlite_pane_conflict_detail(con, "t"), "id", "main", "feature")
+  expect_identical(cells$row, "id 1")
+  expect_identical(cells$main, "mine")
+  expect_identical(cells$feature, "(deleted)")
+  ns$doltlite_pane_abort_merge(con)
+})
+
+test_that("the chosen table survives a refresh", {
+  skip_if_not_installed("shiny")
+  con <- local_dolt()
+  seed_users(con)
+  DBI::dbExecute(con, "CREATE TABLE a (id INTEGER PRIMARY KEY)")
+  DBI::dbExecute(con, "UPDATE users SET active = 1 WHERE id = 2")
+
+  shiny::testServer(ns$doltlite_pane_server(con), {
+    session$setInputs(table = "users")
+    session$setInputs(refresh = 1)
+    expect_match(output$table_picker$html,
+                 'value="users" checked="checked"')
+  })
+})
+
+test_that("during a merge the pane explains, and abort asks first", {
+  skip_if_not_installed("shiny")
+  con <- local_dolt()
+  diverge(con, conflict = TRUE)
+
+  shiny::testServer(ns$doltlite_pane_server(con), {
+    session$setInputs(other_branch = "feature", merge = 1)
+    expect_match(output$branch_msg, "stopped on conflicts")
+
+    session$setInputs(msg = "x", commit = 1)
+    expect_match(output$commit_msg, "merge is in progress")
+    session$setInputs(checkout = 1)
+    expect_match(output$branch_msg, "Finish or abort")
+
+    session$setInputs(abort_merge = 1)
+    expect_true(ns$doltlite_in_transaction(con))
+    session$setInputs(confirm_abort = 1)
+    expect_match(output$branch_msg, "Merge aborted")
+  })
+  expect_false(ns$doltlite_in_transaction(con))
+})
+
+test_that("committing a clean working set says so", {
+  skip_if_not_installed("shiny")
+  con <- local_dolt()
+  seed_users(con)
+
+  shiny::testServer(ns$doltlite_pane_server(con), {
+    session$setInputs(msg = "nothing", commit = 1)
+    expect_identical(output$commit_msg, "Nothing to commit.")
+  })
 })

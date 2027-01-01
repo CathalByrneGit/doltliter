@@ -43,8 +43,16 @@ transaction, so committing from the gadget mid-`dbBegin()` would record work
 the console has not finished -- and the commit stays in the history even if
 the console later rolls the transaction back. Commit or roll back first.
 
-`Stage everything and commit` runs `dolt_add("-A")`, which sweeps up every
-change in the working set, not only the table you are looking at.
+`Commit all changes` runs `dolt_add("-A")`, which sweeps up every change in
+the working set, not only the table you are looking at.
+}
+
+\section{Reading changes}{
+
+Changes are listed one value per line: the row, the column, and the value
+before and after. Rows are named by their primary key. At most 500 changed
+rows are shown for a table. Renamed tables, and columns added or removed, are
+described above the values.
 }
 
 \section{Merging}{
@@ -55,20 +63,22 @@ merges one into the branch this connection is on.
 Merges run inside a transaction, because they have to: DoltLite rolls a
 conflicting merge back whole in autocommit mode, so there would be nothing
 left to inspect or resolve. When a merge conflicts, the gadget keeps that
-transaction open and shows base, ours and theirs side by side, with buttons
-to keep one side, commit the result, or abort. Aborting rolls back, which
-restores the rows and clears the merge.
+transaction open and shows, for each disputed value, the common ancestor and
+what each branch has, with buttons named for the two branches to keep one,
+then to commit the result or abort. Aborting rolls back, which restores the
+rows and clears the merge.
 
 Conflicts are handled one table at a time. The conflict columns follow the
 shape of the table they belong to, so several conflicted tables cannot share
 a view; a picker lists them with their counts and the detail follows your
-selection, and `Keep ours`/`Keep theirs` resolve the table you are looking
-at rather than every conflicted one. Tables leave the list as they are
+selection, and the two `Keep` buttons resolve the table you are looking at
+rather than every conflicted one. Tables leave the list as they are
 resolved, so it empties as you work through it.
 
 Two consequences worth knowing. A conflicted merge means an open
 transaction on your connection, so finish or abort it before going back to
-the console; closing the gadget rolls it back rather than stranding it. And
+the console; closing the gadget asks first, then rolls it back rather than
+stranding it. And
 a merge is refused while the working set is dirty, since DoltLite requires
 a clean one -- commit on the Changes tab first.
 

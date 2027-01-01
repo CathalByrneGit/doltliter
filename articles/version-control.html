@@ -15,13 +15,13 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../demo.html">Playground</a>
+<nav class="site-nav"><p><a href="../index.html" class="brand">doltliter</a> <small class="version">v0.1.0</small>
+<a href="../demo.html">Playground</a>
 <a href="../manual.html">Reference</a>
 <a href="../articles.html">Articles</a>
 <a href="../pane.html">The pane</a>
 <a href="../dbi-compliance.html">Conformance</a>
 <a href="../feasibility-notes.html">Binding</a>
-<a href="../index.html" class="brand">doltliter</a> <small class="version">v0.1.0</small>
 <span class="site-tools">
 <a href="https://github.com/CathalByrneGit/doltliter/edit/main/vignettes/version-control.Rmd" title="Edit this page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 21 4-1L21 6l-3-3L4 17zM14 7l3 3"/></svg></a>
 <a href="https://github.com/CathalByrneGit/doltliter/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.4-.3-2 .1-3 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-1 1.8-.7 1.8-.7.4 1.2.2 2.6.1 3 .4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
@@ -128,7 +128,7 @@ set.</p>
 <p>When the two sides touch different rows, the merge just happens and returns
 the new commit hash:</p>
 <pre><code class="language-r">dolt_merge(con, &quot;review&quot;)
-#&gt;[1] &quot;bad5976a6df6d0c564ae966fee6cb7eea9baa53f&quot;
+#&gt;[1] &quot;94a0d550a143ec83d56264b16c94af797f0afa6e&quot;
 DBI::dbGetQuery(con, &quot;SELECT name, active FROM sites ORDER BY id&quot;)
 </code></pre>
 <table>
@@ -278,7 +278,7 @@ dolt_tags(con)[, 1:2]
 <tbody>
 <tr>
 <td>v1.0</td>
-<td>5342db6aa049a3521e0b0ab564e016cd75ad7459</td>
+<td>610b0f3964277a00ed4b083fd313381ea660b7d2</td>
 </tr>
 </tbody>
 </table>
@@ -302,11 +302,11 @@ It does not rewrite history — it writes a <em>new</em> commit applying the inv
 oops &lt;- dolt_commit(con, &quot;Add Blackrock&quot;)
 
 dolt_revert(con, oops)
-#&gt;[1] &quot;68a75ccedf419c3a7824a786e6c7d9dcc21d2349&quot;
+#&gt;[1] &quot;ee2cc95416174589169eebeae47c100d50be0dc0&quot;
 DBI::dbGetQuery(con, &quot;SELECT count(*) AS n FROM sites&quot;)$n
 #&gt;[1] 4
 dolt_log(con)$message[1:2]
-#&gt;[1] &quot;Revert \&quot;Add Blackrock\&quot;\n\nThis reverts commit 5df0b940f90700da584d199ab8dedee182c67e5f.&quot;
+#&gt;[1] &quot;Revert \&quot;Add Blackrock\&quot;\n\nThis reverts commit 7cb7cbe5f3e7371bf27de0597c12aff31617f908.&quot;
 #&gt;[2] &quot;Add Blackrock&quot;                                                                            
 </code></pre>
 <p><code>dolt_cherry_pick()</code> applies a single commit from elsewhere onto the current

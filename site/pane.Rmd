@@ -53,27 +53,28 @@ transaction, your uncommitted rows — lives in your connection and nowhere else
 
 ## Changes
 
-The working set, the row-level diff for whichever table you select, and a
-commit box.
+The changed tables, the changes in whichever one you select, and a commit box.
 
-![The Changes tab: two modified tables, the diff for one of them, and the
-commit box](pane-changes.png)
+![The Changes tab: three changed tables, and one line per changed value in the
+selected one](pane-changes.png)
 
 The diff is where this beats the Git pane rather than imitating it. Git's
 diffs are text, so a GUI adds modest value. `dolt_table_diff()` returns
-*structured rows* — `from_`/`to_` column pairs — which is genuinely better in a
-sortable table than printed at the console, and it is the thing you most want
-to look at before committing. `diff_type` leads because it is what you scan
-for, and is coloured green for added, amber for modified, red for removed.
+structured rows, so the pane can list **one changed value per line**: which row
+(by its primary key), which column, and what it was before and after. Unchanged
+columns are left out, so a wide table does not push the change off screen.
 
-Two things the buttons are explicit about:
+New, renamed and deleted tables are shown too, and added or removed columns are
+named above the values. At most 500 changed rows are laid out for one table.
+
+Two things worth knowing about committing:
 
 * **Commit refuses while a SQL transaction is open.** A Dolt commit takes
   everything written in that transaction, so committing from the gadget
   mid-`dbBegin()` would record work your console has not finished — and a
   later `dbRollback()` would not take it back out of the history.
-* **"Stage everything and commit"** is named that way because `dolt_add("-A")`
-  sweeps the whole working set, not just the table on screen.
+* **"Commit all changes"** means all of them: `dolt_add("-A")` sweeps the whole
+  working set, not just the table on screen.
 
 ## Branches
 
@@ -87,36 +88,33 @@ controls to create, switch and merge](pane-branches.png)
 Merges run inside a transaction because they have to. DoltLite rolls a
 conflicting merge back whole in autocommit mode, so there would be nothing left
 to inspect — conflicts are only reachable inside `BEGIN`/`COMMIT`. When one
-conflicts, the gadget holds that transaction open and shows you base, ours and
-theirs side by side.
+conflicts, the gadget holds that transaction open and shows each disputed
+value: what the common ancestor had, and what each branch has now.
 
-![A conflicted merge: the conflicted tables listed with their counts, and base,
-ours and theirs for the selected one](pane-conflicts.png)
+![A conflicted merge: the conflicted tables listed, and the disputed value in
+the selected one under base and each branch name](pane-conflicts.png)
 
-Conflicts are handled one table at a time, because the conflict columns follow
-the shape of the table they belong to — `our_team` for one table,
-`our_region` for another — so several conflicted tables genuinely cannot share
-a view. The picker lists them with their counts and the detail follows your
-selection.
+Conflicts are handled one table at a time. The picker lists them and the detail
+follows your selection.
 
-`Keep ours` and `Keep theirs` resolve the table you are looking at, not every
-conflicted one. That is deliberate twice over: a button that silently acted on
-tables off screen would be a trap, and the whole reason two tables conflict
-separately is that they may deserve different answers.
+The two `Keep` buttons are named for the branches, and resolve the table you are
+looking at, not every conflicted one. That is deliberate: a button that silently
+acted on tables off screen would be a trap, and two tables may deserve
+different answers.
 
 ![After resolving one table: it leaves the list, the other stays
 conflicted](pane-resolving.png)
 
 Tables leave the list as they are resolved, so it empties as you work through
-it. Then `Commit merge` finishes, or `Abort` rolls the whole thing back —
+it. Then `Commit merge` finishes, or `Abort merge` rolls the whole thing back —
 which restores the rows and clears the merge, since a rollback is exactly what
 undoes an unfinished merge.
 
 Two consequences worth keeping in mind:
 
 * **A conflicted merge means an open transaction on your connection.** Finish
-  or abort it before going back to the console. Closing the window rolls it
-  back rather than stranding it.
+  or abort it before going back to the console. Closing the window asks first,
+  then rolls it back rather than stranding it.
 * **A merge is refused while the working set is dirty**, because DoltLite
   requires a clean one. Commit on the Changes tab first.
 

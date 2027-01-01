@@ -15,12 +15,12 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../demo.html">Try it</a>
+<nav class="site-nav"><p><a href="../demo.html">Playground</a>
 <a href="../manual.html">Reference</a>
 <a href="../articles.html">Articles</a>
 <a href="../pane.html">The pane</a>
-<a href="../dbi-compliance.html">DBI conformance</a>
-<a href="../feasibility-notes.html">Native binding</a>
+<a href="../dbi-compliance.html">Conformance</a>
+<a href="../feasibility-notes.html">Binding</a>
 <a href="../index.html" class="brand">doltliter</a> <small class="version">v0.1.0</small>
 <span class="site-tools">
 <a href="https://github.com/CathalByrneGit/doltliter/edit/main/vignettes/doltliter.Rmd" title="Edit this page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 21 4-1L21 6l-3-3L4 17zM14 7l3 3"/></svg></a>
@@ -59,7 +59,7 @@ branch, modify, diff, merge, and resolve a conflict.</p>
 con &lt;- DBI::dbConnect(Doltlite(), path)
 con
 #&gt;&lt;DoltliteConnection&gt;
-#&gt;  Database: /tmp/RtmpYwmYcy/file203f42776464.db
+#&gt;  Database: /tmp/RtmpiDLabs/file190024737ca9.db
 #&gt;  Branch:   main
 </code></pre>
 <p>One caveat worth stating up front: pass a real path, not <code>&quot;&quot;</code>. SQLite’s
@@ -169,7 +169,7 @@ dolt_status(con)
 </tr>
 <tr>
 <td>doltlite</td>
-<td>Initialize data repository (86148c4ee486103feee5e5ffd97c2321)</td>
+<td>Initialize data repository (264415af3208afc9ded9fe00973dced6)</td>
 </tr>
 </tbody>
 </table>
@@ -270,7 +270,7 @@ dolt_diff(con, &quot;users&quot;)[, c(&quot;commit_hash&quot;, &quot;table_name&
 <td align="right">1</td>
 </tr>
 <tr>
-<td>ce2420a2932eb52edaa443d04c3454734e8e4194</td>
+<td>d02edab14519c29f2d9d443789ff316435127545</td>
 <td>users</td>
 <td align="right">1</td>
 </tr>
@@ -284,7 +284,7 @@ dolt_diff(con, &quot;users&quot;)[, c(&quot;commit_hash&quot;, &quot;table_name&
 <h2 id="sec:merging"><span class="section-number main-number">6</span> Merging</h2>
 <p>A clean merge just works:</p>
 <pre><code class="language-r">dolt_merge(con, &quot;experiment&quot;)
-#&gt;[1] &quot;40be25d492b0c2ffb922d0aca50c3e176fe77fcf&quot;
+#&gt;[1] &quot;e3f3994fb0080495ffcba60b3711f1f12558062c&quot;
 DBI::dbGetQuery(con, &quot;SELECT id, name, active FROM users ORDER BY id&quot;)
 </code></pre>
 <table>
@@ -415,7 +415,7 @@ durable at that point, so a <code>dbRollback()</code> here would not undo it.</p
 </tr>
 <tr>
 <td>doltlite</td>
-<td>Initialize data repository (86148c4ee486103feee5e5ffd97c2321)</td>
+<td>Initialize data repository (264415af3208afc9ded9fe00973dced6)</td>
 </tr>
 </tbody>
 </table>
@@ -573,7 +573,7 @@ DBI::dbReadTable(clone, &quot;users&quot;)
 <tbody>
 <tr>
 <td>origin</td>
-<td>file:///tmp/RtmpYwmYcy/file203f6f007ddc.db</td>
+<td>file:///tmp/RtmpiDLabs/file190017949883.db</td>
 </tr>
 </tbody>
 </table>

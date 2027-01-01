@@ -15,12 +15,12 @@
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../demo.html">Try it</a>
+<nav class="site-nav"><p><a href="../demo.html">Playground</a>
 <a href="../manual.html">Reference</a>
 <a href="../articles.html">Articles</a>
 <a href="../pane.html">The pane</a>
-<a href="../dbi-compliance.html">DBI conformance</a>
-<a href="../feasibility-notes.html">Native binding</a>
+<a href="../dbi-compliance.html">Conformance</a>
+<a href="../feasibility-notes.html">Binding</a>
 <a href="../index.html" class="brand">doltliter</a> <small class="version">v0.1.0</small>
 <span class="site-tools">
 <a href="https://github.com/CathalByrneGit/doltliter/edit/main/vignettes/time-travel.Rmd" title="Edit this page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 21 4-1L21 6l-3-3L4 17zM14 7l3 3"/></svg></a>
@@ -85,23 +85,23 @@ dolt_commit(con, &quot;Add sensor D&quot;)
 <tbody>
 <tr>
 <td>Ada Lovelace</td>
-<td>2027-01-01 02:37:01</td>
+<td>2027-01-01 02:56:56</td>
 <td>Add sensor D</td>
 </tr>
 <tr>
 <td>Ada Lovelace</td>
-<td>2027-01-01 02:37:01</td>
+<td>2027-01-01 02:56:56</td>
 <td>Recalibrate sensor B</td>
 </tr>
 <tr>
 <td>Ada Lovelace</td>
-<td>2027-01-01 02:37:01</td>
+<td>2027-01-01 02:56:56</td>
 <td>First calibration run</td>
 </tr>
 <tr>
 <td>doltlite</td>
-<td>2027-01-01 02:37:01</td>
-<td>Initialize data repository (2ba9a4c1abf0ebed2a84529c5040a07c)</td>
+<td>2027-01-01 02:56:56</td>
+<td>Initialize data repository (86b04c939c07e5215aa69159e67263e6)</td>
 </tr>
 </tbody>
 </table>
@@ -119,17 +119,17 @@ rather than which rows:</p>
 </thead>
 <tbody>
 <tr>
-<td>54c7edb1b1c99d938a39dfd64b1bee089371a046</td>
+<td>f541edf88449fc6708e9a4ef5f856d1f7c8b8293</td>
 <td align="right">1</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td>89cc01d10ef9350e88eaa025801926caab05e710</td>
+<td>eda0c4709813590cee6ec04ae568277f70d90f8a</td>
 <td align="right">1</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td>a98d7f34a8ea2893698cb5546f87d405b3c0d5b7</td>
+<td>b3ef790201af6b39201f8745ab5d382ae3133d26</td>
 <td align="right">1</td>
 <td align="right">1</td>
 </tr>
@@ -343,19 +343,19 @@ h[h$id == 2, c(&quot;id&quot;, &quot;sensor&quot;, &quot;value&quot;, &quot;comm
 <td align="right">2</td>
 <td>B</td>
 <td align="right">21.5</td>
-<td>54c7edb1b1c99d938a39dfd64b1bee089371a046</td>
+<td>f541edf88449fc6708e9a4ef5f856d1f7c8b8293</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>B</td>
 <td align="right">21.5</td>
-<td>89cc01d10ef9350e88eaa025801926caab05e710</td>
+<td>eda0c4709813590cee6ec04ae568277f70d90f8a</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>B</td>
 <td align="right">20.0</td>
-<td>a98d7f34a8ea2893698cb5546f87d405b3c0d5b7</td>
+<td>b3ef790201af6b39201f8745ab5d382ae3133d26</td>
 </tr>
 </tbody>
 </table>
@@ -402,7 +402,7 @@ make every row look freshly touched.</p>
 table and database hashes are <em>history-independent</em>: the same rows hash the
 same regardless of how they got there.</p>
 <pre><code class="language-r">dolt_hashof(con, &quot;HEAD&quot;)        # commit hash — covers the timestamp too
-#&gt;[1] &quot;54c7edb1b1c99d938a39dfd64b1bee089371a046&quot;
+#&gt;[1] &quot;f541edf88449fc6708e9a4ef5f856d1f7c8b8293&quot;
 dolt_hashof_table(con, &quot;readings&quot;)
 #&gt;[1] &quot;6cf508013fc3b1e71c3686c3d24fcb1ab0a78d02&quot;
 dolt_hashof_db(con)

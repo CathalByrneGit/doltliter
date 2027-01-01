@@ -1,0 +1,24 @@
+Third-party software served by the doltliter demo page
+======================================================
+
+doltliter itself is MIT licensed: https://github.com/CathalByrneGit/doltliter
+
+unkernel/   Linux compiled to WebAssembly, by Pooya Parsa.
+            Linux kernel and BusyBox: GPL-2.0. unkernel: GPL-2.0-or-later;
+            its JavaScript SDK: MIT. See unkernel/LICENSE.txt,
+            unkernel/LICENSE-MIT.txt and unkernel/THIRD-PARTY.txt.
+            Source: https://github.com/pithings/unkernel (the version is in
+            tools/demo/unkernel-version.txt in the doltliter repository)
+
+disk/       An arm64 file system image holding:
+            R (GPL-2 or GPL-3), the R packages DBI (LGPL-2.1 or later), bit and
+            bit64 (GPL-2 or GPL-3), DoltLite (Apache-2.0), glibc (LGPL-2.1 or
+            later), GCC runtime libraries (GPL-3 with the runtime exception),
+            readline (GPL-3), ncurses, ICU, PCRE2, zlib, bzip2, xz, libiconv,
+            libdeflate, BLAS and LAPACK, each under its own licence.
+
+            They are unmodified conda-forge builds. The exact build of each one
+            is listed in tools/demo/conda-linux-aarch64.lock in the doltliter
+            repository. Every conda-forge package file carries its licence text
+            and its recipe, which names the source archive it was built from.
+            DoltLite: https://github.com/dolthub/doltlite

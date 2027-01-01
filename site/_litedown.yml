@@ -4,10 +4,12 @@
 site:
   # No webR playground. doltliter links a compiled engine and is not published
   # as a WASM binary, so the in-browser editor could not load the package; the
-  # template ships one by default, and this keeps it out of the build.
+  # template ships one by default, and this keeps it out of the build. The demo
+  # page (demo.Rmd) runs the package on a Linux guest instead: see tools/demo.
   exclude: ["code.Rmd", "playground"]
   # Without this the nav titles are derived from file names ("Dbi Compliance").
   nav:
+    demo: Try it
     manual: Reference
     articles: Articles
     pane: The pane

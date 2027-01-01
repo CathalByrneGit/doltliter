@@ -1,0 +1,21 @@
+#demo-bar { display: flex; flex-wrap: wrap; gap: .5em .75em; align-items: center; margin: 1.25em 0; }
+#demo-bar [hidden], .demo-cell [hidden] { display: none !important; }
+#demo-bar progress { width: 9em; }
+#demo-bar button, .demo-row button {
+  font: inherit; font-size: .9em; padding: .4em .9em; min-height: 2.4em; cursor: pointer;
+  color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 4px;
+}
+#demo-bar button:disabled, .demo-row button:disabled { opacity: .55; cursor: default; }
+#demo-bar .demo-primary { color: #fff; background: #1f5fa8; border-color: #1f5fa8; }
+.demo-status { font-size: .9em; }
+.demo-cell { margin: 1em 0; border: 1px solid #8886; border-radius: 4px; }
+.demo-cell textarea, .demo-cell .demo-out {
+  display: block; box-sizing: border-box; width: 100%; margin: 0; padding: .75em; border: 0;
+  font: 16px/1.45 ui-monospace, Menlo, Consolas, monospace; color: inherit; background: transparent;
+  white-space: pre; overflow-x: auto; max-width: none;
+}
+.demo-cell textarea { resize: none; overflow-y: hidden; }
+.demo-row { padding: 0 .75em .75em; }
+.demo-cell .demo-out { border-top: 1px solid #8886; max-height: 30em; overflow-y: auto; }
+.demo-cell .demo-out.demo-error { border-left: 4px solid #b3261e; }
+@media (min-width: 700px) { .demo-cell textarea, .demo-cell .demo-out { font-size: 14px; } }

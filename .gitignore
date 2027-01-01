@@ -19,3 +19,7 @@ site/*.html
 site/*.css
 site/*.js
 site/doc/
+
+# built by tools/demo/build-disk.sh
+site/demo/disk/
+site/demo/unkernel/

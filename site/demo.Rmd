@@ -1,0 +1,85 @@
+---
+title: "Try it in your browser"
+---
+
+Run doltliter here, without installing R or anything else. This page starts a small Linux machine inside the browser tab, with R and doltliter on it. Your code and data stay on your device: the page has no server to send them to.
+
+<div id="demo-bar"></div>
+<noscript>
+
+**The live demo needs JavaScript.** You can still read the example below.
+
+</noscript>
+
+The example follows one table of planning applications through a correction: publish it, fix it on a branch, look at exactly what changed, then merge. The figures are made up. Run the blocks in order, and edit any of them.
+
+## Publish a table
+
+```r
+library(doltliter)
+
+con <- DBI::dbConnect(Doltlite(), tempfile(fileext = ".db"))
+dolt_config(con, user.name = "Ada Lovelace", user.email = "ada@example.com")
+
+returns <- data.frame(
+  id       = 1:4,
+  county   = c("Carlow", "Cork", "Galway", "Kerry"),
+  received = c(251L, 1840L, 1122L, 876L),
+  granted  = c(198L, 1502L, 903L, 712L)
+)
+DBI::dbWriteTable(con, "returns", returns,
+                  field.types = c(id = "INTEGER PRIMARY KEY"))
+dolt_commit(con, "First release")
+```
+
+## Correct it on a branch
+
+Work on a branch leaves `main` alone until you merge.
+
+```r
+dolt_checkout(con, "correction", create = TRUE)
+DBI::dbExecute(con, "UPDATE returns SET received = 1480 WHERE county = 'Cork'")
+DBI::dbExecute(con, "UPDATE returns SET granted = 1205 WHERE county = 'Cork'")
+dolt_commit(con, "Cork: fix swapped digits")
+```
+
+## See what changed
+
+One row changed, and the diff has the old and new value of every column.
+
+```r
+changes <- dolt_table_diff(con, "returns", from = "main", to = "correction")
+changes[, c("diff_type", "to_county", "from_received", "to_received",
+            "from_granted", "to_granted")]
+```
+
+## Merge the correction
+
+```r
+dolt_checkout(con, "main")
+dolt_merge(con, "correction")
+DBI::dbReadTable(con, "returns")
+```
+
+## Go back to the first release
+
+The published figures are still there, at the commit before the correction.
+
+```r
+DBI::dbGetQuery(con, "SELECT county, received, granted FROM dolt_at_returns('HEAD~1')")
+dolt_log(con)[, c("committer", "message")]
+```
+
+## What is running
+
+The Linux kernel is [unkernel](https://github.com/pithings/unkernel), which is Linux compiled to WebAssembly. R and doltliter are ordinary arm64 Linux programs running on it, which is why a package with compiled code works here unchanged.
+
+- It is slower than R on your computer. Starting takes the longest.
+- It needs Chrome or Edge 137, Firefox 153 or Safari 27, or newer.
+- Nothing is saved. Restarting or leaving the page clears the session.
+- There is no network, so `install.packages()` and `dolt_clone()` from a URL do not work. Only R's base packages, DBI, bit, bit64 and doltliter are there.
+
+The [licences and source code](demo/NOTICE.txt) of the software this page serves are listed separately.
+
+<link rel="stylesheet" href="demo/demo.css">
+<script src="demo/demo.js"></script>

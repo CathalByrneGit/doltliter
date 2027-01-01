@@ -42,6 +42,22 @@ jobs:
         with:
           extra-packages: litedown xfun .
           r-universe: yihui
+
+      # The files behind demo.html: an arm64 disk with R and doltliter on it,
+      # and the WebAssembly kernel that runs it. This also runs every R block
+      # on the page and fails the build if one errors. See tools/demo.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          init-shell: none
+      - name: Build the browser demo
+        run: |
+          sudo chmod a+w /opt
+          WORK="$RUNNER_TEMP/demo" tools/demo/build-disk.sh site/demo
+        shell: bash
+
       - uses: yihui/actions/litedown-site@HEAD
         with:
           site-dir: 'site'

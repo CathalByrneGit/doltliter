@@ -84,6 +84,13 @@ jobs:
         run: Rscript tools/vendor_amalgamation.R
         shell: bash
 
+      # R CMD check vets the configure scripts with checkbashisms and raises a
+      # WARNING when it cannot find it, which the guard below rightly rejects.
+      # Install it rather than excuse the warning, so the scripts do get checked.
+      - name: Install checkbashisms
+        if: runner.os == 'macOS'
+        run: brew install checkbashisms
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true

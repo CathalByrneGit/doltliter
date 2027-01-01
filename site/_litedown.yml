@@ -10,6 +10,7 @@ site:
   # Without this the nav titles are derived from file names ("Dbi Compliance").
   # Keep these short: a longer row pushes the icons onto a second line.
   nav:
+    index: ""
     demo: Playground
     manual: Reference
     articles: Articles

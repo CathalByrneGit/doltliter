@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.1.2">
+<title>Try it in your browser</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/prism-xcode.min.css">
+<meta name="function-index" content="function-index.json">
+</head>
+<body>
+<nav class="site-nav"><p><a href="demo.html">Try it</a>
+<a href="manual.html">Reference</a>
+<a href="articles.html">Articles</a>
+<a href="pane.html">The pane</a>
+<a href="dbi-compliance.html">DBI conformance</a>
+<a href="feasibility-notes.html">Native binding</a>
+<a href="index.html" class="brand">doltliter</a> <small class="version">v0.1.0</small>
+<span class="site-tools">
+<a href="https://github.com/CathalByrneGit/doltliter/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.4-.3-2 .1-3 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-1 1.8-.7 1.8-.7.4 1.2.2 2.6.1 3 .4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
+<header class="frontmatter">
+<div class="title"><h1>Try it in your browser</h1></div>
+
+
+
+</header>
+<main>
+<article class="">
+<nav id="TOC" class="side side-left">
+<ul class="numbered">
+<li><a href="#sec:publish-a-table"><span class="section-number main-number">1</span> Publish a table</a></li>
+<li><a href="#sec:correct-it-on-a-branch"><span class="section-number main-number">2</span> Correct it on a branch</a></li>
+<li><a href="#sec:see-what-changed"><span class="section-number main-number">3</span> See what changed</a></li>
+<li><a href="#sec:merge-the-correction"><span class="section-number main-number">4</span> Merge the correction</a></li>
+<li><a href="#sec:go-back-to-the-first-release"><span class="section-number main-number">5</span> Go back to the first release</a></li>
+<li><a href="#sec:what-is-running"><span class="section-number main-number">6</span> What is running</a></li>
+</ul>
+</nav>
+<p>Run doltliter here, without installing R or anything else. This page starts a small Linux machine inside the browser tab, with R and doltliter on it. Your code and data stay on your device: the page has no server to send them to.</p>
+<div id="demo-bar"></div>
+<noscript>
+<p><strong>The live demo needs JavaScript.</strong> You can still read the example below.</p>
+</noscript>
+<p>The example follows one table of planning applications through a correction: publish it, fix it on a branch, look at exactly what changed, then merge. The figures are made up. Run the blocks in order, and edit any of them.</p>
+<h2 id="sec:publish-a-table"><span class="section-number main-number">1</span> Publish a table</h2>
+<pre><code class="language-r">library(doltliter)
+
+con &lt;- DBI::dbConnect(Doltlite(), tempfile(fileext = &quot;.db&quot;))
+dolt_config(con, user.name = &quot;Ada Lovelace&quot;, user.email = &quot;ada@example.com&quot;)
+
+returns &lt;- data.frame(
+  id       = 1:4,
+  county   = c(&quot;Carlow&quot;, &quot;Cork&quot;, &quot;Galway&quot;, &quot;Kerry&quot;),
+  received = c(251L, 1840L, 1122L, 876L),
+  granted  = c(198L, 1502L, 903L, 712L)
+)
+DBI::dbWriteTable(con, &quot;returns&quot;, returns,
+                  field.types = c(id = &quot;INTEGER PRIMARY KEY&quot;))
+dolt_commit(con, &quot;First release&quot;)
+</code></pre>
+<h2 id="sec:correct-it-on-a-branch"><span class="section-number main-number">2</span> Correct it on a branch</h2>
+<p>Work on a branch leaves <code>main</code> alone until you merge.</p>
+<pre><code class="language-r">dolt_checkout(con, &quot;correction&quot;, create = TRUE)
+DBI::dbExecute(con, &quot;UPDATE returns SET received = 1480 WHERE county = 'Cork'&quot;)
+DBI::dbExecute(con, &quot;UPDATE returns SET granted = 1205 WHERE county = 'Cork'&quot;)
+dolt_commit(con, &quot;Cork: fix swapped digits&quot;)
+</code></pre>
+<h2 id="sec:see-what-changed"><span class="section-number main-number">3</span> See what changed</h2>
+<p>One row changed, and the diff has the old and new value of every column.</p>
+<pre><code class="language-r">changes &lt;- dolt_table_diff(con, &quot;returns&quot;, from = &quot;main&quot;, to = &quot;correction&quot;)
+changes[, c(&quot;diff_type&quot;, &quot;to_county&quot;, &quot;from_received&quot;, &quot;to_received&quot;,
+            &quot;from_granted&quot;, &quot;to_granted&quot;)]
+</code></pre>
+<h2 id="sec:merge-the-correction"><span class="section-number main-number">4</span> Merge the correction</h2>
+<pre><code class="language-r">dolt_checkout(con, &quot;main&quot;)
+dolt_merge(con, &quot;correction&quot;)
+DBI::dbReadTable(con, &quot;returns&quot;)
+</code></pre>
+<h2 id="sec:go-back-to-the-first-release"><span class="section-number main-number">5</span> Go back to the first release</h2>
+<p>The published figures are still there, at the commit before the correction.</p>
+<pre><code class="language-r">DBI::dbGetQuery(con, &quot;SELECT county, received, granted FROM dolt_at_returns('HEAD~1')&quot;)
+dolt_log(con)[, c(&quot;committer&quot;, &quot;message&quot;)]
+</code></pre>
+<h2 id="sec:what-is-running"><span class="section-number main-number">6</span> What is running</h2>
+<p>The Linux kernel is <a href="https://github.com/pithings/unkernel">unkernel</a>, which is Linux compiled to WebAssembly. R and doltliter are ordinary arm64 Linux programs running on it, which is why a package with compiled code works here unchanged.</p>
+<ul>
+<li>It is slower than R on your computer. Starting takes the longest.</li>
+<li>It needs Chrome or Edge 137, Firefox 153 or Safari 27, or newer.</li>
+<li>Nothing is saved. Restarting or leaving the page clears the session.</li>
+<li>There is no network, so <code>install.packages()</code> and <code>dolt_clone()</code> from a URL do not work. Only R’s base packages, DBI, bit, bit64 and doltliter are there.</li>
+</ul>
+<p>The <a href="demo/NOTICE.txt">licences and source code</a> of the software this page serves are listed separately.</p>
+<link rel="stylesheet" href="demo/demo.css">
+<script src="demo/demo.js"></script>
+
+</article>
+</main>
+<footer><div class="flex-col">
+<p>Developed by Cathal Byrne</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.2</p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/link-functions.min.js" defer></script>
+</body>
+</html>

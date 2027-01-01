@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="generator" content="litedown 1.0.22">
+<meta name="generator" content="litedown 1.1.2">
 <title>Time travel: history, diffs and blame</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/default.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/article.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/copy-button.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/heading-anchor.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/pages.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/site.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/css/prism-xcode.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/default.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/article.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/copy-button.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/heading-anchor.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/pages.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/site.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/css/prism-xcode.min.css">
 <meta name="function-index" content="../function-index.json">
 </head>
 <body>
-<nav class="site-nav"><p><a href="../manual.html">Reference</a>
+<nav class="site-nav"><p><a href="../demo.html">Try it</a>
+<a href="../manual.html">Reference</a>
 <a href="../articles.html">Articles</a>
 <a href="../pane.html">The pane</a>
 <a href="../dbi-compliance.html">DBI conformance</a>
 <a href="../feasibility-notes.html">Native binding</a>
 <a href="../index.html" class="brand">doltliter</a> <small class="version">v0.1.0</small>
-<span class="pagesjs-toggle"></span>
-<a href="https://github.com/CathalByrneGit/doltliter/edit/main/vignettes/time-travel.Rmd" title="Edit this page" class="edit-page"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/pencil-24.svg" alt="Edit this page" class="no-invert" /></a>
-<a href="https://github.com/CathalByrneGit/doltliter/" title="GitHub repository"><img src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-24.svg" alt="GitHub" class="no-invert" /></a></p></nav>
+<span class="site-tools">
+<a href="https://github.com/CathalByrneGit/doltliter/edit/main/vignettes/time-travel.Rmd" title="Edit this page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 21 4-1L21 6l-3-3L4 17zM14 7l3 3"/></svg></a>
+<a href="https://github.com/CathalByrneGit/doltliter/" title="GitHub repository"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6v-2c-1.7.4-2.1-.6-2.1-.6-.3-.6-.7-.8-.7-.8-.5-.4 0-.4 0-.4.6 0 .9.6.9.6.5.8 1.3.6 1.9.4.1-.4.3-.7.4-.8C4.5 11.8 3 11.3 3 8.8c0-.7.3-1.3.7-1.8-.1-.4-.3-2 .1-3 0 0 .6-.2 1.8.7a6 6 0 0 1 4.8 0c1.2-1 1.8-.7 1.8-.7.4 1.2.2 2.6.1 3 .4.5.7 1.1.7 1.8 0 2.5-1.5 3-2.9 3.2.3.2.5.7.5 1.3v2.3A8 8 0 0 0 8 0"/></svg></a>
+</span></p></nav>
 <header class="frontmatter">
 <div class="title"><h1>Time travel: history, diffs and blame</h1></div>
 
@@ -83,23 +85,23 @@ dolt_commit(con, &quot;Add sensor D&quot;)
 <tbody>
 <tr>
 <td>Ada Lovelace</td>
-<td>2026-11-18 22:29:15</td>
+<td>2027-01-01 02:37:01</td>
 <td>Add sensor D</td>
 </tr>
 <tr>
 <td>Ada Lovelace</td>
-<td>2026-11-18 22:29:15</td>
+<td>2027-01-01 02:37:01</td>
 <td>Recalibrate sensor B</td>
 </tr>
 <tr>
 <td>Ada Lovelace</td>
-<td>2026-11-18 22:29:15</td>
+<td>2027-01-01 02:37:01</td>
 <td>First calibration run</td>
 </tr>
 <tr>
 <td>doltlite</td>
-<td>2026-11-18 22:29:15</td>
-<td>Initialize data repository (4ba174f0e80fd940c476f293ce3fd5aa)</td>
+<td>2027-01-01 02:37:01</td>
+<td>Initialize data repository (2ba9a4c1abf0ebed2a84529c5040a07c)</td>
 </tr>
 </tbody>
 </table>
@@ -117,17 +119,17 @@ rather than which rows:</p>
 </thead>
 <tbody>
 <tr>
-<td>43b3afc0f07610cc33d0277d5f04a6bc788ef2ab</td>
+<td>54c7edb1b1c99d938a39dfd64b1bee089371a046</td>
 <td align="right">1</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td>da8a241083c016c66eed3a0b2a997ef279f8cfdb</td>
+<td>89cc01d10ef9350e88eaa025801926caab05e710</td>
 <td align="right">1</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td>00fc5db429e266a193f55449d9d32b3494d70cdb</td>
+<td>a98d7f34a8ea2893698cb5546f87d405b3c0d5b7</td>
 <td align="right">1</td>
 <td align="right">1</td>
 </tr>
@@ -341,19 +343,19 @@ h[h$id == 2, c(&quot;id&quot;, &quot;sensor&quot;, &quot;value&quot;, &quot;comm
 <td align="right">2</td>
 <td>B</td>
 <td align="right">21.5</td>
-<td>43b3afc0f07610cc33d0277d5f04a6bc788ef2ab</td>
+<td>54c7edb1b1c99d938a39dfd64b1bee089371a046</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>B</td>
 <td align="right">21.5</td>
-<td>da8a241083c016c66eed3a0b2a997ef279f8cfdb</td>
+<td>89cc01d10ef9350e88eaa025801926caab05e710</td>
 </tr>
 <tr>
 <td align="right">2</td>
 <td>B</td>
 <td align="right">20.0</td>
-<td>00fc5db429e266a193f55449d9d32b3494d70cdb</td>
+<td>a98d7f34a8ea2893698cb5546f87d405b3c0d5b7</td>
 </tr>
 </tbody>
 </table>
@@ -400,7 +402,7 @@ make every row look freshly touched.</p>
 table and database hashes are <em>history-independent</em>: the same rows hash the
 same regardless of how they got there.</p>
 <pre><code class="language-r">dolt_hashof(con, &quot;HEAD&quot;)        # commit hash — covers the timestamp too
-#&gt;[1] &quot;43b3afc0f07610cc33d0277d5f04a6bc788ef2ab&quot;
+#&gt;[1] &quot;54c7edb1b1c99d938a39dfd64b1bee089371a046&quot;
 dolt_hashof_table(con, &quot;readings&quot;)
 #&gt;[1] &quot;6cf508013fc3b1e71c3686c3d24fcb1ab0a78d02&quot;
 dolt_hashof_db(con)
@@ -426,7 +428,7 @@ p[, c(&quot;statement_order&quot;, &quot;diff_type&quot;, &quot;statement&quot;)
 <tr>
 <td align="right">1</td>
 <td>data</td>
-<td>INSERT INTO “readings”(“id”,“sensor”,“value”) VALUES (4,‘D’,40);</td>
+<td>INSERT INTO “readings”(“id”,“sensor”,“value”) VALUES (4,‘D’,40.0);</td>
 </tr>
 </tbody>
 </table>
@@ -437,15 +439,15 @@ p[, c(&quot;statement_order&quot;, &quot;diff_type&quot;, &quot;statement&quot;)
 </main>
 <footer><div class="flex-col">
 <p>Developed by Cathal Byrne</p>
-<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.0.22</p>
+<p>Site built with <a href="https://github.com/yihui/litedown">litedown</a> v1.1.2</p>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/sidenotes.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/toc-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/copy-button.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/heading-anchor.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/pages.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/nav-highlight.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/prism-lite.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.8/js/link-functions.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/sidenotes.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/toc-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/copy-button.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/heading-anchor.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/pages.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/nav-highlight.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/prism-lite.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.18.5/js/link-functions.min.js" defer></script>
 </body>
 </html>
